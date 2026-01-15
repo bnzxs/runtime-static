@@ -88,6 +88,13 @@ def simulate_activity():
                     time.sleep(0.1)
                     pyautogui.press('tab')
                 pyautogui.keyUp('ctrl')
+
+                # Random Mouse Scroll after tab switch to simulate reading
+                time.sleep(random.uniform(0.5, 1.5))
+                scroll_amount = random.randint(3, 10) * random.choice([-1, 1])
+                log(f"Scrolling {'down' if scroll_amount < 0 else 'up'} {abs(scroll_amount)} clicks")
+                pyautogui.scroll(scroll_amount * 100)  # 100 is typically one 'click'
+
                 last_ide_tab = now
 
             # Sleep briefly to avoid maxing CPU
