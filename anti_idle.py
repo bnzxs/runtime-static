@@ -11,6 +11,7 @@ IDE_TAB_KEY = 'ctrl'  # Remains same for most IDEs on both platforms
 
 # Interval Configuration
 MOVE_INTERVAL = (5, 15)  # Seconds between mouse movements
+MOVE_DURATION_RANGE = (0.5, 3.0) # Seconds for mouse movement to complete
 TYPING_INTERVAL = (30, 90)  # Seconds between keystrokes
 TAB_SWITCH_INTERVAL = (30, 120)  # Seconds between App Switch
 IDE_TAB_SWITCH_INTERVAL = (30, 120)  # Seconds between internal IDE tab switches
@@ -100,7 +101,7 @@ def simulate_activity():
             # Random Mouse Movement
             if now - last_move > random.randint(*MOVE_INTERVAL):
                 x, y = get_random_pos()
-                duration = random.uniform(0.5, 2.0)
+                duration = random.uniform(*MOVE_DURATION_RANGE)
                 log(f"Moving mouse to ({x}, {y}) over {duration:.2f}s")
                 pyautogui.moveTo(x, y, duration=duration, tween=pyautogui.easeInOutQuad)
                 last_move = now

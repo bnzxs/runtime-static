@@ -46,8 +46,14 @@ source venv/bin/activate
 # Create a virtual environment
 python -m venv venv
 
-# Activate it
-.\venv\Scripts\activate
+# Activate it (PowerShell)
+.\venv\Scripts\Activate.ps1
+
+# Activate it (Command Prompt)
+.\venv\Scripts\activate.bat
+
+# Activate it (Git Bash)
+source ./venv/Scripts/activate
 ```
 
 ### 3. Install Dependencies
@@ -75,6 +81,7 @@ You can customize the intensity of the simulation by editing the constants at th
 
 ```python
 MOVE_INTERVAL = (5, 15)       # Mouse moves every 5-15s
+MOVE_DURATION_RANGE = (0.5, 3.0) # Seconds for mouse movement to complete
 TYPING_INTERVAL = (30, 90)     # Keystrokes every 30-90s
 TAB_SWITCH_INTERVAL = (30, 120) # Alt+Tab every 30-120s
 IDE_TAB_SWITCH_INTERVAL = (30, 120) # IDE Tabs cycle every 30-120s
