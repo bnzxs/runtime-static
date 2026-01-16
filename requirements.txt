@@ -11,3 +11,5 @@ PyRect==0.2.0
 PyScreeze==1.0.1
 pytweening==1.2.0
 rubicon-objc==0.5.2
+pynput>=1.7.6
+pystray>=0.19.5
