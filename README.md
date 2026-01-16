@@ -1,4 +1,4 @@
-# Anti-Idle Simulation Script
+# Anti-Richard Simulation Script
 
 A human-like activity simulator designed to prevent computer systems from entering an "idle" state. It mimics real work behavior through randomized mouse movements, keystrokes, and application/IDE tab switching.
 
@@ -64,20 +64,41 @@ pip install -r requirements.txt
 
 ## Usage
 
-Run the script using Python:
+### Running from Source
 
 ```bash
-python anti_idle.py
+python anti_richard.py
 ```
 
+- **System Tray**: A green icon indicates the script is running. A yellow icon indicates it is paused.
+- **Global Hotkey**: Press **F9** anywhere to toggle between Pause and Resume.
+- **Quit**: Right-click the system tray icon and select "Quit".
+
+### Building an Executable
+
+You can package the script into a standalone application using `pyinstaller`.
+
+> [!IMPORTANT]
+> **Executables are OS-specific**: You cannot run the Windows `.exe` on macOS, or the macOS app on Windows. You must run the build command below **on the specific operating system** you want to use.
+
+**Windows:**
+```powershell
+pyinstaller --onefile --noconsole --name "AntiRichard" anti_richard.py
+```
+- The executable will be available in the `dist/` folder as `AntiRichard.exe`.
+
+**macOS:**
+```bash
+pyinstaller --onefile --noconsole --name "AntiRichard" anti_richard.py
+```
+- The executable will be available in the `dist/` folder.
+- *Note*: You may need to grant Accessibility permissions to the generated app in System Settings.
+
 ### Safety & Failsafes
-- **Emergency Stop**: Press `Ctrl+C` in the terminal at any time.
-- **Corner Failsafe**: Move the mouse cursor to any corner of the screen to trigger PyAutoGUI's built-in fail-safe, which will immediately stop the script.
-- **macOS Permissions**: On macOS, you must grant **Accessibility** permissions to your Terminal or IDE in `System Settings > Privacy & Security > Accessibility` for the script to control the mouse/keyboard.
+- **F9 Hotkey**: Quickly pause the script if you need to take control.
+- **Corner Failsafe**: Move the mouse cursor to any corner of the screen to trigger PyAutoGUI's built-in fail-safe (if enabled).
 
-## Configuration
-
-You can customize the intensity of the simulation by editing the constants at the top of `anti_idle.py`:
+You can customize the intensity of the simulation by editing the constants at the top of `anti_richard.py`:
 
 ```python
 MOVE_INTERVAL = (5, 15)       # Mouse moves every 5-15s
