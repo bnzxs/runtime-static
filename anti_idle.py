@@ -4,11 +4,16 @@ import time
 import sys
 from datetime import datetime
 
-# Configuration
+# System Configuration
+IS_MAC = sys.platform == 'darwin'
+APP_SWITCH_KEY = 'command' if IS_MAC else 'alt'
+IDE_TAB_KEY = 'ctrl'  # Remains same for most IDEs on both platforms
+
+# Interval Configuration
 MOVE_INTERVAL = (5, 15)  # Seconds between mouse movements
 TYPING_INTERVAL = (30, 90)  # Seconds between keystrokes
-TAB_SWITCH_INTERVAL = (30, 120)  # Seconds between Alt+Tab (1-2 mins)
-IDE_TAB_SWITCH_INTERVAL = (30, 120)  # Seconds between internal IDE tab switches (1-2mins)
+TAB_SWITCH_INTERVAL = (30, 120)  # Seconds between App Switch
+IDE_TAB_SWITCH_INTERVAL = (30, 120)  # Seconds between internal IDE tab switches
 
 # Disable pyautogui fail-safe (optional, but good to know)
 # pyautogui.FAILSAFE = True  # Default is True, moves cursor to top-left to abort
@@ -69,25 +74,25 @@ def simulate_activity():
             # Random App Switch (Mimic multi-tasking)
             if now - last_tab > random.randint(*TAB_SWITCH_INTERVAL):
                 repeat = random.randint(1, 2)
-                log(f"Simulating App Switch (Alt+Tab) x{repeat}")
-                pyautogui.keyDown('alt')
+                log(f"Simulating App Switch ({APP_SWITCH_KEY.capitalize()}+Tab) x{repeat}")
+                pyautogui.keyDown(APP_SWITCH_KEY)
                 for _ in range(repeat):
                     time.sleep(0.3)
                     pyautogui.press('tab')
                 time.sleep(0.3)
-                pyautogui.keyUp('alt')
+                pyautogui.keyUp(APP_SWITCH_KEY)
                 last_tab = now
 
             # Random IDE Tab Switch (Mimic switching between files)
             if now - last_ide_tab > random.randint(*IDE_TAB_SWITCH_INTERVAL):
                 repeat = random.randint(1, 2)
-                log(f"Simulating IDE Tab Switch (Ctrl+Tab) x{repeat}")
+                log(f"Simulating IDE Tab Switch ({IDE_TAB_KEY.capitalize()}+Tab) x{repeat}")
                 safe_click_to_focus()
-                pyautogui.keyDown('ctrl')
+                pyautogui.keyDown(IDE_TAB_KEY)
                 for _ in range(repeat):
                     time.sleep(0.1)
                     pyautogui.press('tab')
-                pyautogui.keyUp('ctrl')
+                pyautogui.keyUp(IDE_TAB_KEY)
 
                 # Random Mouse Scroll after tab switch to simulate reading
                 time.sleep(random.uniform(0.5, 1.5))
