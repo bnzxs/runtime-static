@@ -18,6 +18,51 @@ IDE_TAB_SWITCH_INTERVAL = (30, 120)  # Seconds between internal IDE tab switches
 # Disable pyautogui fail-safe (optional, but good to know)
 # pyautogui.FAILSAFE = True  # Default is True, moves cursor to top-left to abort
 
+# Window Awareness - IDE Application Names
+IDE_APPS = [
+    'code', 'vscode', 'visual studio code',
+    'pycharm', 'intellij', 'webstorm', 'phpstorm',
+    'sublime', 'atom', 'vim', 'emacs', 'neovim',
+    'eclipse', 'netbeans', 'android studio',
+    'xcode', 'cursor', 'antigravity',
+    'chrome', 'google chrome', 'safari', 'firefox',
+    'edge', 'msedge', 'brave', 'arc', 'opera'
+]
+
+def get_active_window_title():
+    """Get the title of the currently active window."""
+    try:
+        if IS_MAC:
+            import Quartz
+            window_list = Quartz.CGWindowListCopyWindowInfo(
+                Quartz.kCGWindowListOptionOnScreenOnly | Quartz.kCGWindowListExcludeDesktopElements,
+                Quartz.kCGNullWindowID
+            )
+            for window in window_list:
+                if window.get('kCGWindowLayer', 0) == 0:
+                    owner = window.get('kCGWindowOwnerName', '')
+                    title = window.get('kCGWindowName', '')
+                    return f"{owner} - {title}".lower()
+        else:
+            import pygetwindow as gw
+            active = gw.getActiveWindow()
+            if active:
+                return active.title.lower()
+    except Exception as e:
+        log(f"Could not get active window: {e}")
+    return ""
+
+def is_ide_active():
+    """Check if an IDE is currently the active window."""
+    window_title = get_active_window_title()
+    if not window_title:
+        return False
+
+    is_active = any(ide_name in window_title for ide_name in IDE_APPS)
+    if not is_active and random.random() < 0.2: # Log 20% of skips to avoid spam
+        log(f"Current window: '{window_title}' (Not in IDE list)")
+    return is_active
+
 def log(message):
     timestamp = datetime.now().strftime("%H:%M:%S")
     print(f"[{timestamp}] {message}")
@@ -37,12 +82,8 @@ def hotkey_with_delay(*keys, delay=0.1):
 
 def safe_click_to_focus():
     """Clicks a safe spot to ensure the main window has focus."""
-    width, height = pyautogui.size()
-    # Click near the middle-right to avoid most sidebars and menus
-    x, y = int(width * 0.7), int(height * 0.5)
-    log(f"Focusing window (clicking at {x}, {y})")
-    pyautogui.click(x, y)
-    time.sleep(0.5)
+    # Disabled for multi-monitor support to prevent focus stealing
+    pass
 
 def simulate_activity():
     log("Starting Anti-Idle Simulation. Press Ctrl+C in this terminal to stop.")
@@ -73,7 +114,7 @@ def simulate_activity():
 
             # Random App Switch (Mimic multi-tasking)
             if now - last_tab > random.randint(*TAB_SWITCH_INTERVAL):
-                repeat = random.randint(1, 2)
+                repeat = random.randint(1, 4)
                 log(f"Simulating App Switch ({APP_SWITCH_KEY.capitalize()}+Tab) x{repeat}")
                 pyautogui.keyDown(APP_SWITCH_KEY)
                 for _ in range(repeat):
@@ -85,20 +126,23 @@ def simulate_activity():
 
             # Random IDE Tab Switch (Mimic switching between files)
             if now - last_ide_tab > random.randint(*IDE_TAB_SWITCH_INTERVAL):
-                repeat = random.randint(1, 2)
-                log(f"Simulating IDE Tab Switch ({IDE_TAB_KEY.capitalize()}+Tab) x{repeat}")
-                safe_click_to_focus()
-                pyautogui.keyDown(IDE_TAB_KEY)
-                for _ in range(repeat):
-                    time.sleep(0.1)
-                    pyautogui.press('tab')
-                pyautogui.keyUp(IDE_TAB_KEY)
+                if is_ide_active():
+                    repeat = random.randint(1, 4)
+                    log(f"Simulating IDE/Browser Tab Switch ({IDE_TAB_KEY.capitalize()}+Tab) x{repeat}")
+                    safe_click_to_focus()
+                    pyautogui.keyDown(IDE_TAB_KEY)
+                    for _ in range(repeat):
+                        time.sleep(0.1)
+                        pyautogui.press('tab')
+                    pyautogui.keyUp(IDE_TAB_KEY)
 
-                # Random Mouse Scroll after tab switch to simulate reading
-                time.sleep(random.uniform(0.5, 1.5))
-                scroll_amount = random.randint(3, 10) * random.choice([-1, 1])
-                log(f"Scrolling {'down' if scroll_amount < 0 else 'up'} {abs(scroll_amount)} clicks")
-                pyautogui.scroll(scroll_amount * 100)  # 100 is typically one 'click'
+                    # Random Mouse Scroll after tab switch to simulate reading
+                    time.sleep(random.uniform(0.5, 1.5))
+                    scroll_amount = random.randint(2, 5) * random.choice([-1, 1])
+                    log(f"Scrolling {'down' if scroll_amount < 0 else 'up'} {abs(scroll_amount)} clicks")
+                    pyautogui.scroll(scroll_amount * 100)  # 100 is typically one 'click'
+                else:
+                    log("IDE/Browser not active, skipping specific actions")
 
                 last_ide_tab = now
 

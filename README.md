@@ -22,28 +22,39 @@ A human-like activity simulator designed to prevent computer systems from enteri
 
 ## Installation
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Jay-Dee0/anti_idle.git
-   cd anti_idle
-   ```
+### 1. Get the Code
+Clone the repository to your local machine:
+```bash
+git clone https://github.com/Jay-Dee0/anti_idle.git
+cd anti_idle
+```
 
-2. Initialize and activate virtual environment:
-   ```bash
-   # Create venv
-   python3 -m venv venv
+### 2. Set Up Environment
+Run the following commands based on your operating system:
 
-   # Activate venv (macOS/Linux)
-   source venv/bin/activate
+**macOS / Linux:**
+```bash
+# Create a virtual environment
+python3 -m venv venv
 
-   # Activate venv (Windows)
-   # venv\Scripts\activate
-   ```
+# Activate it
+source venv/bin/activate
+```
 
-3. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+**Windows:**
+```powershell
+# Create a virtual environment
+python -m venv venv
+
+# Activate it
+.\venv\Scripts\activate
+```
+
+### 3. Install Dependencies
+Once your environment is active (you should see `(venv)` in your terminal prompt), install the required libraries:
+```bash
+pip install -r requirements.txt
+```
 
 ## Usage
 
