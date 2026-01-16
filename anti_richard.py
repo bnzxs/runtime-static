@@ -7,10 +7,10 @@ import ctypes
 from datetime import datetime
 from PIL import Image, ImageDraw
 import pystray
-from pynput import keyboard
+from pynput import keyboard, mouse
 
 # --- Configuration (Synced from AntiIdle) ---
-PAUSE_DURATION = 100  # Seconds to pause if manual interaction detected
+PAUSE_DURATION = 60  # Seconds to pause if manual interaction detected
 MOVE_INTERVAL = (10, 30)
 TYPING_INTERVAL = (45, 120)
 TAB_SWITCH_INTERVAL = (60, 180)
@@ -41,23 +41,57 @@ class AntiRichardApp:
         self.last_activity_time = time.time()
         self.icon = None
         self.thread = None
-        
+
         # System Detection
         self.is_windows = sys.platform == 'win32'
         self.is_mac = sys.platform == 'darwin'
-        
+
         if self.is_windows:
             self.user32 = ctypes.windll.user32
         else:
             self.user32 = None
-            
+
         self.update_screen_bounds()
 
-        # Setup Global Hotkey Listener (F9)
-        self.listener = keyboard.GlobalHotKeys({
+        self.is_bot_moving = False  # Flag to ignore bot-generated mouse events
+
+        # Setup Global Hotkey Listener (F9) to override Pause
+        self.keyboard_listener = keyboard.GlobalHotKeys({
             '<f9>': self.toggle_pause
         })
-        self.listener.start()
+        self.keyboard_listener.start()
+
+        # Setup Global Mouse Listener (for Auto-Pause)
+        self.mouse_listener = mouse.Listener(
+            on_move=self.on_mouse_move,
+            on_click=self.on_mouse_click,
+            on_scroll=self.on_mouse_scroll
+        )
+        self.mouse_listener.start()
+
+    def on_mouse_move(self, x, y):
+        if not self.is_bot_moving:
+            self.trigger_auto_pause()
+
+    def on_mouse_click(self, x, y, button, pressed):
+        if not self.is_bot_moving:
+            self.trigger_auto_pause()
+
+    def on_mouse_scroll(self, x, y, dx, dy):
+        if not self.is_bot_moving:
+            self.trigger_auto_pause()
+
+    def trigger_auto_pause(self):
+        """Called by listeners when manual activity is detected."""
+        if not self.is_paused_by_auto:
+            self.is_paused_by_auto = True
+            self.log(f"Auto-Paused for {PAUSE_DURATION}s", "Manual interaction detected")
+            if self.icon and not self.is_paused_by_user:
+                self.icon.icon = self.create_image("orange")
+                self.update_tray_title()
+
+        # Always update timestamp on activity
+        self.last_activity_time = time.time()
 
     def update_screen_bounds(self):
         """Gets the total virtual screen area (multi-monitor support)."""
@@ -133,9 +167,15 @@ class AntiRichardApp:
         """Cleanup and exit."""
         self.log("Exiting Anti-Richard Application...")
         self.should_exit = True
-        self.listener.stop()
+        self.is_bot_moving = True
+
+        if hasattr(self, 'keyboard_listener') and self.keyboard_listener:
+            self.keyboard_listener.stop()
+
+        if hasattr(self, 'mouse_listener') and self.mouse_listener:
+            self.mouse_listener.stop()
+
         icon.stop()
-        # No sys.exit(0) here to allow pystray to finish cleanly
 
     def get_active_window_title(self):
         try:
@@ -174,8 +214,10 @@ class AntiRichardApp:
         title = self.get_active_window_title()
         return any(app in title for app in IDE_APPS) if title else False
 
+    # Old check_user_activity removed (replaced by listeners)
     def check_user_activity(self):
-        """Monitors for manual user activity to auto-pause."""
+        pass
+
         current_pos = pyautogui.position()
         if current_pos != self.last_user_pos:
             if not self.is_paused_by_auto:
@@ -184,7 +226,7 @@ class AntiRichardApp:
                 if self.icon and not self.is_paused_by_user:
                     self.icon.icon = self.create_image("orange")
                     self.update_tray_title()
-            
+
             self.last_activity_time = time.time()
             self.last_user_pos = current_pos
 
@@ -211,37 +253,59 @@ class AntiRichardApp:
             duration = random.uniform(1.2, 2.5)
 
         self.log(f"To ({target_x}, {target_y})", action)
-        pyautogui.moveTo(target_x, target_y, duration=duration, tween=pyautogui.easeInOutQuad)
-        self.last_user_pos = pyautogui.position()
+
+        self.is_bot_moving = True
+        try:
+            pyautogui.moveTo(target_x, target_y, duration=duration, tween=pyautogui.easeInOutQuad)
+            self.last_user_pos = pyautogui.position() # Update last known pos to avoid self-trigger (backup)
+        finally:
+            self.is_bot_moving = False
 
     def do_keypress(self):
         key = random.choice(['shift', 'ctrl', 'alt'])
         self.log(f"Pressing {key}", "Ghost keystroke")
-        pyautogui.press(key)
+
+        self.is_bot_moving = True
+        try:
+            pyautogui.press(key)
+        finally:
+            self.is_bot_moving = False
 
     def do_app_switch(self):
         self.log("Alt+Tab", "App switch")
-        pyautogui.keyDown('alt')
-        time.sleep(0.3)
-        pyautogui.press('tab')
-        time.sleep(0.3)
-        pyautogui.keyUp('alt')
+        self.is_bot_moving = True
+        try:
+            pyautogui.keyDown('alt')
+            time.sleep(0.3)
+            pyautogui.press('tab')
+            time.sleep(0.3)
+            pyautogui.keyUp('alt')
+        finally:
+            self.is_bot_moving = False
 
     def do_ide_switch(self):
         self.log("Ctrl+Tab + Scroll", "IDE Simulation")
-        pyautogui.keyDown('ctrl')
-        pyautogui.press('tab')
-        pyautogui.keyUp('ctrl')
-        time.sleep(1)
-        scroll = random.randint(3, 8) * random.choice([-1, 1])
-        pyautogui.scroll(scroll * 100)
+        self.is_bot_moving = True
+        try:
+            pyautogui.keyDown('ctrl')
+            pyautogui.press('tab')
+            pyautogui.keyUp('ctrl')
+            time.sleep(1)
+            scroll = random.randint(3, 8) * random.choice([-1, 1])
+            pyautogui.scroll(scroll * 100)
+        finally:
+            self.is_bot_moving = False
 
     def do_browser_switch(self):
         tab_index = random.randint(1, 5)
         self.log(f"Cycling to Tab {tab_index}", "Browser Simulation")
-        pyautogui.keyDown('ctrl')
-        pyautogui.press(str(tab_index))
-        pyautogui.keyUp('ctrl')
+        self.is_bot_moving = True
+        try:
+            pyautogui.keyDown('ctrl')
+            pyautogui.press(str(tab_index))
+            pyautogui.keyUp('ctrl')
+        finally:
+            self.is_bot_moving = False
 
     def simulation_loop(self):
         """Main worker loop for simulation activities."""
@@ -251,8 +315,15 @@ class AntiRichardApp:
         last_browser = 0
 
         while not self.should_exit:
-            self.check_user_activity()
-            
+            # Check Resume Condition (Timer check only, activity is monitored by listener)
+            if self.is_paused_by_auto and (time.time() - self.last_activity_time > PAUSE_DURATION):
+                 self.is_paused_by_auto = False
+                 self.log("Resuming simulation", "Idle timeout reached")
+                 if self.icon and not self.is_paused_by_user:
+                     self.icon.icon = self.create_image("green")
+                     self.update_tray_title()
+
+
             if not self.is_paused_by_user and not self.is_paused_by_auto:
                 now = time.time()
 

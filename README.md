@@ -7,6 +7,7 @@ A human-like activity simulator designed to prevent computer systems from enteri
 
 ## Features
 
+- **Smart Auto-Pause**: Instantly detects your mouse movements or clicks and pauses the script for 60 seconds so you can work uninterrupted.
 - **Human-like Mouse Movement**: Moves the cursor to random positions with smooth, non-linear transitions.
 - **Subtle Keystrokes**: Presses non-destructive keys (`Shift`, `Ctrl`, `Alt`) at irregular intervals.
 - **Randomized App Switching**: Periodically triggers `Alt+Tab` (Windows/Linux) or `Command+Tab` (macOS) to rotate through open windows.
@@ -64,39 +65,36 @@ pip install -r requirements.txt
 
 ## Usage
 
-### Running from Source
+- **System Tray**: A green icon indicates the script is running. A gold icon indicates it is paused.
+- **Global Hotkey**: Press **F9** anywhere to toggle between Pause and Resume.
+- **Quit**: Right-click the system tray icon and select "Quit".
+
+### 1. Easy Launch (Double-Click)
+
+**Windows:**
+Double-click `run_anti_richard.bat` in the project folder.
+- The console window will **close immediately** to keep your workspace clean.
+- Check the **System Tray** for the green "Anti-Richard" icon.
+
+**macOS / Linux:**
+Run the shell script in your terminal:
+```bash
+./run_anti_richard.sh
+```
+*(Note: You may need to make it executable first: `chmod +x run_anti_richard.sh`)*
+
+### 2. Manual Launch (Terminal)
 
 ```bash
 python anti_richard.py
 ```
+- *macOS Note*: You may need to grant Accessibility permissions to your Terminal in System Settings.
 
-- **System Tray**: A green icon indicates the script is running. A yellow icon indicates it is paused.
-- **Global Hotkey**: Press **F9** anywhere to toggle between Pause and Resume.
-- **Quit**: Right-click the system tray icon and select "Quit".
-
-### Building an Executable
-
-You can package the script into a standalone application using `pyinstaller`.
-
-> [!IMPORTANT]
-> **Executables are OS-specific**: You cannot run the Windows `.exe` on macOS, or the macOS app on Windows. You must run the build command below **on the specific operating system** you want to use.
-
-**Windows:**
-```powershell
-pyinstaller --onefile --noconsole --name "AntiRichard" anti_richard.py
-```
-- The executable will be available in the `dist/` folder as `AntiRichard.exe`.
-
-**macOS:**
-```bash
-pyinstaller --onefile --noconsole --name "AntiRichard" anti_richard.py
-```
-- The executable will be available in the `dist/` folder.
-- *Note*: You may need to grant Accessibility permissions to the generated app in System Settings.
-
-### Safety & Failsafes
+## Safety & Failsafes
 - **F9 Hotkey**: Quickly pause the script if you need to take control.
 - **Corner Failsafe**: Move the mouse cursor to any corner of the screen to trigger PyAutoGUI's built-in fail-safe (if enabled).
+
+## Configuration
 
 You can customize the intensity of the simulation by editing the constants at the top of `anti_richard.py`:
 
