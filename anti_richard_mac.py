@@ -21,6 +21,8 @@ class AntiRichardMac:
         self.last_activity_time = time.time()
         self.icon = None
         self.thread = None
+        self.last_logged_app = ""
+        self.last_logged_title = ""
 
         # Mac Screen Bounds
         w, h = pyautogui.size()
@@ -28,6 +30,7 @@ class AntiRichardMac:
         self.log(f"macOS Screen bounds set: {self.v_width}x{self.v_height}")
 
         self.is_bot_moving = False
+        self.current_date = datetime.now().date()
 
         # Setup Global Listeners
         self.keyboard_listener = keyboard.GlobalHotKeys({'<f9>': self.toggle_pause})
@@ -94,6 +97,18 @@ class AntiRichardMac:
         self.mouse_listener.stop()
         icon.stop()
 
+    def check_log_rotation(self):
+        """Truncates the log file if the day has changed."""
+        now_date = datetime.now().date()
+        if now_date > self.current_date:
+            try:
+                with open(config.LOG_FILE, 'w') as f:
+                    f.write(f"[{datetime.now().strftime('%Y-%m-%d')}] --- Log cleared for new day ---\n")
+                self.current_date = now_date
+                self.log("Daily log rotation performed.")
+            except Exception as e:
+                self.log(f"Failed to rotate log: {e}")
+
     def get_active_app_info(self):
         try:
             active_app = NSWorkspace.sharedWorkspace().frontmostApplication()
@@ -109,6 +124,10 @@ class AntiRichardMac:
                         if window.get('kCGWindowOwnerName', '').lower() == app_name:
                             title = window.get('kCGWindowName', '').lower()
                             break
+                if app_name != self.last_logged_app or title != self.last_logged_title:
+                    self.last_logged_app = app_name
+                    self.last_logged_title = title
+                    self.log(f"Active App Changed: '{app_name}' - '{title}'")
                 return app_name, title
         except Exception: pass
         return None, ""
@@ -161,39 +180,67 @@ class AntiRichardMac:
         finally: self.is_bot_moving = False
 
     def do_ide_switch(self):
-        presses = random.randint(1, 4)
-        self.log(f"Ctrl+Tab ({presses}x) + Jump + Scroll", "IDE Simulation")
+        self.log("Random Scroll + Return to Top + Switch", "IDE Simulation")
         self.is_bot_moving = True
         try:
+            # 1. Random Scroll currently active file
+            for _ in range(random.randint(2, 4)):
+                pyautogui.scroll(random.randint(-500, 500))
+                time.sleep(random.uniform(0.3, 0.7))
+
+            # 2. Return to Top
+            pyautogui.keyDown('command'); pyautogui.press('up'); pyautogui.keyUp('command')
+            time.sleep(0.5)
+
+            # 3. Switch Tabs
+            presses = random.randint(1, 4)
             pyautogui.keyDown('ctrl')
             for _ in range(presses):
                 pyautogui.press('tab')
                 time.sleep(random.uniform(0.1, 0.3))
             pyautogui.keyUp('ctrl')
             time.sleep(0.5)
+
+            # 4. Jump to Bottom of new file
             pyautogui.keyDown('command'); pyautogui.press('down'); pyautogui.keyUp('command')
             time.sleep(0.5)
-            pyautogui.scroll(random.randint(500, 1500))
+
+            # 5. Scroll back up multiple times to simulate reading
+            for _ in range(random.randint(3, 6)):
+                pyautogui.scroll(random.randint(300, 600))
+                time.sleep(random.uniform(0.2, 0.5))
         finally: self.is_bot_moving = False
 
     def do_browser_switch(self):
-        presses = random.randint(1, 4)
-        self.log(f"Ctrl+Tab ({presses}x) + Scroll", "Browser Simulation")
+        self.log("Random Scroll + Return to Top + Switch", "Browser Simulation")
         self.is_bot_moving = True
         try:
+            # 1. Random Scroll current page
+            for _ in range(random.randint(2, 4)):
+                pyautogui.scroll(random.randint(-8, 8) * 100)
+                time.sleep(random.uniform(0.5, 1.2))
+
+            # 2. Return to Top
+            pyautogui.keyDown('command'); pyautogui.press('up'); pyautogui.keyUp('command')
+            time.sleep(0.5)
+
+            # 3. Switch Tabs
+            presses = random.randint(1, 4)
             pyautogui.keyDown('ctrl')
             for _ in range(presses):
                 pyautogui.press('tab')
                 time.sleep(random.uniform(0.1, 0.3))
             pyautogui.keyUp('ctrl')
             time.sleep(0.5)
-            pyautogui.scroll(random.randint(3, 10) * random.choice([-1, 1]) * 100)
         finally: self.is_bot_moving = False
 
     def simulation_loop(self):
         l_move = l_type = l_app = l_ide = l_browser = 0
-        cooldown = 8
+        l_app_timestamp = 0
+        cooldown = 5
+
         while not self.should_exit:
+            self.check_log_rotation()
             if self.is_paused_by_auto and (time.time() - self.last_activity_time > config.PAUSE_DURATION):
                  self.is_paused_by_auto = False
                  self.log("Resuming (Idle timeout reached)")
@@ -201,20 +248,39 @@ class AntiRichardMac:
 
             if not self.is_paused_by_user and not self.is_paused_by_auto:
                 now = time.time()
+
+                # 1. App Switch (Window level)
                 if config.ENABLE_APP_SWITCH and (now - l_app > random.randint(*config.APP_SWITCH_INTERVAL)):
                     self.do_app_switch()
                     l_app = now
-                    l_move, l_ide, l_browser = now + 4, now + cooldown, now + cooldown
+                    l_app_timestamp = now
                     continue
 
-                if config.ENABLE_MOUSE and (now - l_move > 0) and (now - l_move > random.randint(*config.MOVE_INTERVAL)):
+                # 2. Cooldown check - don't do other actions immediately after app switch
+                if now - l_app_timestamp < cooldown:
+                    time.sleep(1)
+                    continue
+
+                # 3. Mouse Movement
+                if config.ENABLE_MOUSE and (now - l_move > random.randint(*config.MOVE_INTERVAL)):
                     self.do_mouse_move(); l_move = now
+
+                # 4. Keypresses
                 if config.ENABLE_KEYS and (now - l_type > random.randint(*config.TYPING_INTERVAL)):
                     self.do_keypress(); l_type = now
-                if config.ENABLE_IDE_SWITCH and (now - l_ide > 0) and (now - l_ide > random.randint(3, 10)) and self.is_ide_active():
-                    self.do_ide_switch(); l_ide = now
-                if config.ENABLE_BROWSER_SWITCH and (now - l_browser > 0) and (now - l_browser > random.randint(3, 10)) and self.is_browser_active():
-                    self.do_browser_switch(); l_browser = now
+
+                # 5. IDE Simulation (Internal Tabs)
+                if config.ENABLE_IDE_SWITCH and (now - l_ide > random.randint(*config.IDE_SWITCH_INTERVAL)):
+                    if self.is_ide_active():
+                        self.do_ide_switch()
+                        l_ide = now
+
+                # 6. Browser Simulation (Internal Tabs)
+                if config.ENABLE_BROWSER_SWITCH and (now - l_browser > random.randint(*config.BROWSER_SWITCH_INTERVAL)):
+                    if self.is_browser_active():
+                        self.do_browser_switch()
+                        l_browser = now
+
             time.sleep(1)
 
     def run(self):

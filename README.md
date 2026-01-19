@@ -1,107 +1,68 @@
 # Anti-Richard Simulation Script
 
-A human-like activity simulator designed to prevent computer systems from entering an "idle" state. It mimics real work behavior through randomized mouse movements, keystrokes, and application/IDE tab switching.
+A human-like activity simulator designed to prevent computer systems from entering an "idle" state. It mimics real work behavior through randomized mouse movements, keystrokes, and intelligent application interactions tailored for macOS and Windows.
 
 > [!WARNING]
-> This tool is intended for personal use, such as preventing system timeouts during long-running tasks. Using automation to mislead employer monitoring software may violate company policies and carries professional risks.
+> This tool is intended for personal use, such as preventing system timeouts during long-running tasks. Using automation to mislead monitoring software may violate company policies and carries professional risks.
 
-## Features
+## Key Features
 
-- **Smart Auto-Pause**: Instantly detects your mouse movements or clicks and pauses the script for 60 seconds so you can work uninterrupted.
-- **Human-like Mouse Movement**: Moves the cursor to random positions with smooth, non-linear transitions.
-- **Subtle Keystrokes**: Presses non-destructive keys (`Shift`, `Ctrl`, `Alt`) at irregular intervals.
-- **Randomized App Switching**: Periodically triggers `Alt+Tab` (Windows/Linux) or `Command+Tab` (macOS) to rotate through open windows.
-- **IDE-Specific Tab Switching**: Mimics active development by cycling through open editor tabs (`Ctrl+Tab`, 1 or 2 times).
-- **Focus Guard**: Automatically performs a "safe click" before IDE switching to ensure the editor has focus.
-- **Cross-Platform Support**: Automatically detects and adjusts hotkeys for Windows, macOS, and Linux.
-- **Configurable Intensity**: Easy-to-adjust intervals for all simulation activities.
+- **OS-Specific Precision**: Two distinct versions (`_mac.py` and `_win.py`) use native APIs (Quartz on Mac, Win32 on Windows) for exact window and screen detection.
+- **Smart Auto-Pause**: Instantly detects your manual mouse movements or typing and pauses for 60 seconds (configurable) to prevent conflicts.
+- **Realistic "Reading" Simulation**:
+    - **IDE (VS Code, Cursor, etc.)**: Switches tabs, jumps to the bottom, and then performs multiple upward scrolls to simulate reading/reviewing code.
+    - **Browsers**: Performs random scrolling and returns to the top before switching tabs.
+- **Advanced Navigation**: Randomly switches through 1–4 tabs or recent applications using `Command+Tab` (Mac) or `Alt+Tab` (Win).
+- **Daily Log Rotation**: Automatically clears and restarts the `anti_richard.log` file at the start of each new day.
+- **Centralized Config**: Manage all timings, app lists, and feature toggles in one shared `anti_richard_config.py` file.
 
 ## Prerequisites
 
 - **Python 3.x**
-- **PyAutoGUI**: For simulating mouse and keyboard input.
+- **PyAutoGUI, pynput, pystray, Pillow**: Essential for simulation and tray interface.
+- **macOS only**: Requires `pyobjc-framework-Quartz` and `pyobjc-framework-AppKit`.
 
 ## Installation
 
-### 1. Get the Code
-Clone the repository to your local machine:
+### 1. Clone & Setup
 ```bash
 git clone https://github.com/Jay-Dee0/anti_idle.git
 cd anti_idle
-```
-
-### 2. Set Up Environment
-Run the following commands based on your operating system:
-
-**macOS / Linux:**
-```bash
-# Create a virtual environment
 python3 -m venv venv
-
-# Activate it
-source venv/bin/activate
 ```
 
-**Windows:**
-```powershell
-# Create a virtual environment
-python -m venv venv
+### 2. Activate Environment
+- **Mac:** `source venv/bin/activate`
+- **Windows:** `.\venv\Scripts\activate`
 
-# Activate it (PowerShell)
-.\venv\Scripts\Activate.ps1
-
-# Activate it (Command Prompt)
-.\venv\Scripts\activate.bat
-
-# Activate it (Git Bash)
-source ./venv/Scripts/activate
-```
+> [!IMPORTANT]
+> **macOS Permissions**: Since this script simulates mouse and keyboard input, you MUST grant your Terminal (or IDE) **Accessibility** permissions.
+> 1. Go to **System Settings** > **Privacy & Security** > **Accessibility**.
+> 2. Add and enable your terminal (e.g., Terminal.app, iTerm2) or Python.
 
 ### 3. Install Dependencies
-Once your environment is active (you should see `(venv)` in your terminal prompt), install the required libraries:
 ```bash
 pip install -r requirements.txt
 ```
 
 ## Usage
 
-- **System Tray**: A green icon indicates the script is running. A gold icon indicates it is paused.
-- **Global Hotkey**: Press **F9** anywhere to toggle between Pause and Resume.
-- **Quit**: Right-click the system tray icon and select "Quit".
+### 🚀 Easy Launch
+- **macOS:** Run `./run_anti_richard.sh`. It runs in the background and logs to `anti_richard.log`.
+- **Windows:** Double-click `run_anti_richard.bat`.
 
-### 1. Easy Launch (Double-Click)
+### ⚙️ Configuration
+Open **[anti_richard_config.py](anti_richard_config.py)** to customize:
+- **Intervals**: How often to move the mouse, type, or switch apps.
+- **App Lists**: Which apps should be treated as IDEs (includes `antigravity`) or Browsers.
+- **Feature Toggles**: Enable/disable specific behaviors like mouse movement or app switching.
 
-**Windows:**
-Double-click `run_anti_richard.bat` in the project folder.
-- The console window will **close immediately** to keep your workspace clean.
-- Check the **System Tray** for the green "Anti-Richard" icon.
-
-**macOS / Linux:**
-Run the shell script in your terminal:
-```bash
-./run_anti_richard.sh
-```
-*(Note: You may need to make it executable first: `chmod +x run_anti_richard.sh`)*
-
-### 2. Manual Launch (Terminal)
-
-```bash
-python anti_richard.py
-```
-- *macOS Note*: You may need to grant Accessibility permissions to your Terminal in System Settings.
+### 🎮 Controls
+- **F9 Hotkey**: Global toggle to Pause/Resume simulation.
+- **Tray Icon**: 🟢 Green (Active), 🟠 Orange (Auto-Paused), 🟡 Gold (Manual Pause).
+- **Logs**: View activity in real-time with `tail -f anti_richard.log`.
 
 ## Safety & Failsafes
-- **F9 Hotkey**: Quickly pause the script if you need to take control.
-- **Corner Failsafe**: Move the mouse cursor to any corner of the screen to trigger PyAutoGUI's built-in fail-safe (if enabled).
-
-## Configuration
-
-You can customize the intensity of the simulation by editing the constants at the top of `anti_richard.py`:
-
-```python
-MOVE_INTERVAL = (5, 15)       # Mouse moves every 5-15s
-MOVE_DURATION_RANGE = (0.5, 3.0) # Seconds for mouse movement to complete
-TYPING_INTERVAL = (30, 90)     # Keystrokes every 30-90s
-TAB_SWITCH_INTERVAL = (30, 120) # Alt+Tab every 30-120s
-IDE_TAB_SWITCH_INTERVAL = (30, 120) # IDE Tabs cycle every 30-120s
-```
+- **Auto-Pause**: The script yields control immediately if it detects user activity.
+- **Manual Toggle**: Use **F9** or the Tray menu for instant stops.
+- **Background Execution**: Launchers are designed to keep your terminal clean while providing easy PID management for manual stops.
