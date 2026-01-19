@@ -11,5 +11,5 @@ if not exist "venv\Scripts\activate.bat" (
 
 REM Activate venv and run script
 call venv\Scripts\activate.bat
-start "" pythonw anti_richard.py
+start "" pythonw anti_richard_win.py
 exit

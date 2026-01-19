@@ -12,6 +12,6 @@ fi
 
 # Activate venv and run script in background
 source venv/bin/activate
-nohup python -u anti_richard.py > anti_richard.log 2>&1 &
+nohup python -u anti_richard_mac.py > anti_richard.log 2>&1 &
 echo "Anti-Richard started in background. Logs: anti_richard.log"
 echo "PID: $!"

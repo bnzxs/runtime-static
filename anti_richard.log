@@ -1,27 +1,5 @@
-[09:59:03] Screen bounds set: 1920x1080
-[09:59:03] Anti-Richard Application Started.
-[09:59:03] Press F9 to Toggle Pause/Resume
-[09:59:03] ACTION: Natural move (Multi-monitor) - To (1715, 110)
-[09:59:05] ACTION: Ghost keystroke - Pressing alt
-[09:59:06] ACTION: IDE Simulation - Ctrl+Tab + Scroll
-[09:59:08] ACTION: Manual interaction detected - Auto-Paused for 60s
-[09:59:32] Resuming Anti-Richard Simulation...
-[09:59:32] ACTION: Micro-jiggle - To (1539, 71)
-[09:59:38] ACTION: Manual interaction detected - Auto-Paused for 60s
-[10:00:58] Resuming Anti-Richard Simulation...
-[10:00:58] ACTION: Manual interaction detected - Auto-Paused for 60s
-[10:01:01] Resuming Anti-Richard Simulation...
-[10:01:01] ACTION: Micro-jiggle - To (1569, 37)
-[10:01:02] Paused Anti-Richard Simulation.
-[10:01:02] ACTION: Ghost keystroke - Pressing alt
-[10:01:03] ACTION: IDE Simulation - Ctrl+Tab + Scroll
-[10:01:03] Resuming Anti-Richard Simulation...
-[10:01:07] ACTION: Manual interaction detected - Auto-Paused for 60s
-[10:01:08] Resuming Anti-Richard Simulation...
-[10:01:10] ACTION: Manual interaction detected - Auto-Paused for 60s
-[10:01:13] Resuming Anti-Richard Simulation...
-[10:01:13] ACTION: Manual interaction detected - Auto-Paused for 60s
-[10:01:15] Resuming Anti-Richard Simulation...
-[10:01:15] ACTION: Manual interaction detected - Auto-Paused for 60s
-[10:01:17] Resuming Anti-Richard Simulation...
-[10:01:18] ACTION: Manual interaction detected - Auto-Paused for 60s
+[12:39:01] macOS Screen bounds set: 1920x1080
+[12:39:01] ACTION: App switch - Command+Tab
+[12:39:03] ACTION: Ghost keystroke - Pressing ctrl
+[12:39:04] ACTION: Manual interaction detected - Auto-Paused for 60s
+[12:39:07] Exiting...
