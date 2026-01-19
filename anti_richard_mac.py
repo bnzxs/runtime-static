@@ -33,12 +33,17 @@ class AntiRichardMac:
         self.current_date = datetime.now().date()
 
         # Setup Global Listeners
-        self.keyboard_listener = keyboard.GlobalHotKeys({'<f9>': self.toggle_pause})
+        self.keyboard_listener = keyboard.GlobalHotKeys({
+            '<f9>': self.toggle_pause,
+            '<cmd>+<alt>+p': self.toggle_pause
+        })
+        self.log("Starting Keyboard listener (F9 or Cmd+Alt+P)...")
         self.keyboard_listener.start()
 
         self.mouse_listener = mouse.Listener(
             on_move=self.on_mouse_move, on_click=self.on_mouse_click, on_scroll=self.on_mouse_scroll
         )
+        self.log("Starting Mouse listener...")
         self.mouse_listener.start()
 
     def on_mouse_move(self, x, y):
