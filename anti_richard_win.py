@@ -20,6 +20,7 @@ class AntiRichardWin:
         self.last_activity_time = time.time()
         self.icon = None
         self.thread = None
+        self.last_logged_title = ""
 
         self.user32 = ctypes.windll.user32
 
@@ -103,7 +104,11 @@ class AntiRichardWin:
             length = self.user32.GetWindowTextLengthW(hwnd)
             buf = ctypes.create_unicode_buffer(length + 1)
             self.user32.GetWindowTextW(hwnd, buf, length + 1)
-            return None, buf.value.lower()
+            title = buf.value.lower()
+            if title != self.last_logged_title:
+                self.last_logged_title = title
+                self.log(f"Active App Changed: '{title}'")
+            return None, title
         except Exception: pass
         return None, ""
 
@@ -206,9 +211,9 @@ class AntiRichardWin:
                     self.do_mouse_move(); l_move = now
                 if config.ENABLE_KEYS and (now - l_type > random.randint(*config.TYPING_INTERVAL)):
                     self.do_keypress(); l_type = now
-                if config.ENABLE_IDE_SWITCH and (now - l_ide > 0) and (now - l_ide > random.randint(3, 10)) and self.is_ide_active():
+                if config.ENABLE_IDE_SWITCH and (now - l_ide > 0) and (now - l_ide > random.randint(*config.IDE_SWITCH_INTERVAL)) and self.is_ide_active():
                     self.do_ide_switch(); l_ide = now
-                if config.ENABLE_BROWSER_SWITCH and (now - l_browser > 0) and (now - l_browser > random.randint(3, 10)) and self.is_browser_active():
+                if config.ENABLE_BROWSER_SWITCH and (now - l_browser > 0) and (now - l_browser > random.randint(*config.BROWSER_SWITCH_INTERVAL)) and self.is_browser_active():
                     self.do_browser_switch(); l_browser = now
             time.sleep(1)
 
