@@ -1,0 +1,3 @@
+([('AntiRichard',
+   '/Users/deejayhermoso/Documents/GitHub/anti_idle/dist/AntiRichard',
+   'EXECUTABLE')],)
