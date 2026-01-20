@@ -5,7 +5,7 @@ LOG_FILE = "anti_richard.log"
 # Intervals (min, max) in seconds
 MOVE_INTERVAL = (3, 10)
 TYPING_INTERVAL = (15, 30)
-APP_SWITCH_INTERVAL = (45, 90)  # Stay in apps longer
+APP_SWITCH_INTERVAL = (20, 40)  # Stay in apps less time to ensure frequent switching
 IDE_SWITCH_INTERVAL = (10, 25)  # Switch internal tabs faster
 BROWSER_SWITCH_INTERVAL = (10, 25)
 

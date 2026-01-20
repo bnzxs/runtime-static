@@ -35,13 +35,20 @@ class AntiRichardWin:
         self.current_date = datetime.now().date()
 
         # Setup Global Listeners
+        # Setup Global Listeners
         self.keyboard_listener = keyboard.GlobalHotKeys({'<f9>': self.toggle_pause})
         self.keyboard_listener.start()
+
+        self.activity_listener = keyboard.Listener(on_press=self.on_key_press)
+        self.activity_listener.start()
 
         self.mouse_listener = mouse.Listener(
             on_move=self.on_mouse_move, on_click=self.on_mouse_click, on_scroll=self.on_mouse_scroll
         )
         self.mouse_listener.start()
+
+    def on_key_press(self, key):
+        if not self.is_bot_moving: self.trigger_auto_pause()
 
     def on_mouse_move(self, x, y):
         if not self.is_bot_moving: self.trigger_auto_pause()
@@ -96,6 +103,7 @@ class AntiRichardWin:
         self.should_exit = True
         self.is_bot_moving = True
         self.keyboard_listener.stop()
+        self.activity_listener.stop()
         self.mouse_listener.stop()
         icon.stop()
 
@@ -164,11 +172,11 @@ class AntiRichardWin:
         self.is_bot_moving = True
         try:
             pyautogui.keyDown('alt')
-            time.sleep(0.3)
+            time.sleep(0.5)  # Increased delay to ensure OS catches it
             for _ in range(random.randint(1, 4)):
                 pyautogui.press('tab')
-                time.sleep(random.uniform(0.1, 0.3))
-            time.sleep(0.3)
+                time.sleep(random.uniform(0.2, 0.4))
+            time.sleep(0.5)
             pyautogui.keyUp('alt')
         finally: self.is_bot_moving = False
 
