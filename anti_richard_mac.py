@@ -240,7 +240,14 @@ class AntiRichardMac:
         finally: self.is_bot_moving = False
 
     def simulation_loop(self):
-        l_move = l_type = l_app = l_ide = l_browser = 0
+        # Initialize next run times
+        now = time.time()
+        next_app = now + random.randint(*config.APP_SWITCH_INTERVAL)
+        next_move = now + random.randint(*config.MOVE_INTERVAL)
+        next_type = now + random.randint(*config.TYPING_INTERVAL)
+        next_ide = now + random.randint(*config.IDE_SWITCH_INTERVAL)
+        next_browser = now + random.randint(*config.BROWSER_SWITCH_INTERVAL)
+
         l_app_timestamp = 0
         cooldown = 5
 
@@ -255,10 +262,10 @@ class AntiRichardMac:
                 now = time.time()
 
                 # 1. App Switch (Window level)
-                if config.ENABLE_APP_SWITCH and (now - l_app > random.randint(*config.APP_SWITCH_INTERVAL)):
+                if config.ENABLE_APP_SWITCH and now >= next_app:
                     self.do_app_switch()
-                    l_app = now
-                    l_app_timestamp = now
+                    l_app_timestamp = time.time()
+                    next_app = time.time() + random.randint(*config.APP_SWITCH_INTERVAL)
                     continue
 
                 # 2. Cooldown check - don't do other actions immediately after app switch
@@ -267,24 +274,26 @@ class AntiRichardMac:
                     continue
 
                 # 3. Mouse Movement
-                if config.ENABLE_MOUSE and (now - l_move > random.randint(*config.MOVE_INTERVAL)):
-                    self.do_mouse_move(); l_move = now
+                if config.ENABLE_MOUSE and now >= next_move:
+                    self.do_mouse_move()
+                    next_move = time.time() + random.randint(*config.MOVE_INTERVAL)
 
                 # 4. Keypresses
-                if config.ENABLE_KEYS and (now - l_type > random.randint(*config.TYPING_INTERVAL)):
-                    self.do_keypress(); l_type = now
+                if config.ENABLE_KEYS and now >= next_type:
+                    self.do_keypress()
+                    next_type = time.time() + random.randint(*config.TYPING_INTERVAL)
 
                 # 5. IDE Simulation (Internal Tabs)
-                if config.ENABLE_IDE_SWITCH and (now - l_ide > random.randint(*config.IDE_SWITCH_INTERVAL)):
+                if config.ENABLE_IDE_SWITCH and now >= next_ide:
                     if self.is_ide_active():
                         self.do_ide_switch()
-                        l_ide = now
+                    next_ide = time.time() + random.randint(*config.IDE_SWITCH_INTERVAL)
 
                 # 6. Browser Simulation (Internal Tabs)
-                if config.ENABLE_BROWSER_SWITCH and (now - l_browser > random.randint(*config.BROWSER_SWITCH_INTERVAL)):
+                if config.ENABLE_BROWSER_SWITCH and now >= next_browser:
                     if self.is_browser_active():
                         self.do_browser_switch()
-                        l_browser = now
+                    next_browser = time.time() + random.randint(*config.BROWSER_SWITCH_INTERVAL)
 
             time.sleep(1)
 
