@@ -899,3 +899,355 @@
 [18:14:23] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
 [18:14:31] ACTION: App switch - Command+Tab
 [18:14:36] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:08:22] macOS Screen bounds set: 1920x1080
+[16:08:22] Starting Keyboard listener (F9 or Cmd+Alt+P)...
+[16:08:22] Starting Mouse listener...
+[16:09:52] macOS Screen bounds set: 1920x1080
+[16:09:52] Starting Keyboard listener (F9 or Cmd+Alt+P)...
+[16:09:52] Starting Mouse listener...
+[16:12:17] macOS Screen bounds set: 1920x1080
+[16:12:17] Starting Keyboard listener (F9 or Cmd+Alt+P)...
+[16:12:17] Starting Mouse listener...
+[16:16:01] macOS Screen bounds set: 1920x1080
+[16:16:01] Starting Keyboard listener (F9 or Cmd+Alt+P)...
+[16:16:01] Starting Mouse listener...
+[16:24:25] macOS Screen bounds set: 1920x1080
+[16:24:25] macOS Screen bounds set: 1920x1080
+[16:24:25] Starting Keyboard listener (F9 or Cmd+Alt+P)...
+[16:24:25] Starting Keyboard listener (F9 or Cmd+Alt+P)...
+[16:24:25] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:24:25] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:26:17] Resuming (Idle timeout reached)
+[16:26:17] Resuming (Idle timeout reached)
+[16:26:17] ACTION: App switch - Command+Tab
+[16:26:17] ACTION: App switch - Command+Tab
+[16:26:20] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:26:20] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:27:47] Resuming (Idle timeout reached)
+[16:27:47] Resuming (Idle timeout reached)
+[16:27:47] ACTION: App switch - Command+Tab
+[16:27:47] ACTION: App switch - Command+Tab
+[16:27:49] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:27:49] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:28:49] Resuming (Idle timeout reached)
+[16:28:49] Resuming (Idle timeout reached)
+[16:28:49] ACTION: App switch - Command+Tab
+[16:28:49] ACTION: App switch - Command+Tab
+[16:28:51] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:28:51] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:29:51] Resuming (Idle timeout reached)
+[16:29:51] Resuming (Idle timeout reached)
+[16:29:51] ACTION: App switch - Command+Tab
+[16:29:51] ACTION: App switch - Command+Tab
+[16:29:54] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:29:54] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:30:26] Resuming Simulation...
+[16:30:26] Resuming Simulation...
+[16:31:30] macOS Screen bounds set: 1920x1080
+[16:31:30] macOS Screen bounds set: 1920x1080
+[16:31:30] Starting Keyboard listener (F9 or Cmd+Alt+P)...
+[16:31:30] Starting Keyboard listener (F9 or Cmd+Alt+P)...
+[16:31:31] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:31:31] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:31:35] Exiting...
+[16:31:35] Exiting...
+[16:31:50] macOS Screen bounds set: 1920x1080
+[16:31:50] macOS Screen bounds set: 1920x1080
+[16:31:50] Starting Keyboard listener (F9 or Cmd+Alt+P)...
+[16:31:50] Starting Keyboard listener (F9 or Cmd+Alt+P)...
+[16:31:50] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:31:50] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:32:50] Resuming (Idle timeout reached)
+[16:32:50] Resuming (Idle timeout reached)
+[16:32:50] ACTION: App switch - Command+Tab
+[16:32:50] ACTION: App switch - Command+Tab
+[16:32:53] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:32:53] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:33:53] Resuming (Idle timeout reached)
+[16:33:53] Resuming (Idle timeout reached)
+[16:33:53] ACTION: App switch - Command+Tab
+[16:33:53] ACTION: App switch - Command+Tab
+[16:33:56] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:33:56] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:34:56] Resuming (Idle timeout reached)
+[16:34:56] Resuming (Idle timeout reached)
+[16:34:56] ACTION: App switch - Command+Tab
+[16:34:56] ACTION: App switch - Command+Tab
+[16:34:59] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:34:59] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:35:59] Resuming (Idle timeout reached)
+[16:35:59] Resuming (Idle timeout reached)
+[16:35:59] ACTION: App switch - Command+Tab
+[16:35:59] ACTION: App switch - Command+Tab
+[16:36:01] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:36:01] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:37:01] Resuming (Idle timeout reached)
+[16:37:01] Resuming (Idle timeout reached)
+[16:37:01] ACTION: App switch - Command+Tab
+[16:37:01] ACTION: App switch - Command+Tab
+[16:37:03] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:37:03] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:38:03] Resuming (Idle timeout reached)
+[16:38:03] Resuming (Idle timeout reached)
+[16:38:03] ACTION: App switch - Command+Tab
+[16:38:03] ACTION: App switch - Command+Tab
+[16:38:05] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:38:05] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:39:05] Resuming (Idle timeout reached)
+[16:39:05] Resuming (Idle timeout reached)
+[16:39:05] ACTION: App switch - Command+Tab
+[16:39:05] ACTION: App switch - Command+Tab
+[16:39:08] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:39:08] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:40:08] Resuming (Idle timeout reached)
+[16:40:08] Resuming (Idle timeout reached)
+[16:40:08] ACTION: App switch - Command+Tab
+[16:40:08] ACTION: App switch - Command+Tab
+[16:40:11] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:40:11] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:41:11] Resuming (Idle timeout reached)
+[16:41:11] Resuming (Idle timeout reached)
+[16:41:11] ACTION: App switch - Command+Tab
+[16:41:11] ACTION: App switch - Command+Tab
+[16:41:13] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:41:13] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:42:13] Resuming (Idle timeout reached)
+[16:42:13] Resuming (Idle timeout reached)
+[16:42:13] ACTION: App switch - Command+Tab
+[16:42:13] ACTION: App switch - Command+Tab
+[16:42:16] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:42:16] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:43:16] Resuming (Idle timeout reached)
+[16:43:16] Resuming (Idle timeout reached)
+[16:43:16] ACTION: App switch - Command+Tab
+[16:43:16] ACTION: App switch - Command+Tab
+[16:43:18] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:43:18] ACTION: Manual interaction detected - Auto-Paused for 60s
+[16:43:59] Exiting...
+[16:43:59] Exiting...
+[17:03:08] macOS Screen bounds set: 1920x1080
+[17:03:08] macOS Screen bounds set: 1920x1080
+[17:03:08] Starting Keyboard listener (F9 or Cmd+Alt+P)...
+[17:03:08] Starting Keyboard listener (F9 or Cmd+Alt+P)...
+[17:03:14] ACTION: Micro-jiggle - To (1755, 817)
+[17:03:14] ACTION: Micro-jiggle - To (1755, 817)
+[17:03:24] ACTION: Micro-jiggle - To (1773, 821)
+[17:03:24] ACTION: Micro-jiggle - To (1773, 821)
+[17:03:26] ACTION: Ghost keystroke - Pressing ctrl
+[17:03:26] ACTION: Ghost keystroke - Pressing ctrl
+[17:03:30] ACTION: Micro-jiggle - To (1814, 806)
+[17:03:30] ACTION: Micro-jiggle - To (1814, 806)
+[17:03:32] Active App Changed: 'antigravity' - ''
+[17:03:32] Active App Changed: 'antigravity' - ''
+[17:03:33] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:03:33] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:03:41] ACTION: Micro-jiggle - To (1848, 757)
+[17:03:41] ACTION: Micro-jiggle - To (1848, 757)
+[17:03:44] ACTION: Ghost keystroke - Pressing shift
+[17:03:44] ACTION: Ghost keystroke - Pressing shift
+[17:03:47] ACTION: App switch - Command+Tab
+[17:03:47] ACTION: App switch - Command+Tab
+[17:03:55] ACTION: Micro-jiggle - To (1850, 729)
+[17:03:55] ACTION: Micro-jiggle - To (1850, 729)
+[17:03:56] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:03:56] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:04:04] ACTION: Micro-jiggle - To (1864, 717)
+[17:04:04] ACTION: Micro-jiggle - To (1864, 717)
+[17:04:10] ACTION: Ghost keystroke - Pressing shift
+[17:04:10] ACTION: Ghost keystroke - Pressing shift
+[17:04:13] ACTION: Micro-jiggle - To (1861, 698)
+[17:04:13] ACTION: Micro-jiggle - To (1861, 698)
+[17:04:17] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:04:17] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:04:26] ACTION: Micro-jiggle - To (1868, 743)
+[17:04:26] ACTION: Micro-jiggle - To (1868, 743)
+[17:04:30] ACTION: App switch - Command+Tab
+[17:04:30] ACTION: App switch - Command+Tab
+[17:04:38] ACTION: Natural move - To (600, 559)
+[17:04:38] ACTION: Natural move - To (600, 559)
+[17:04:41] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:04:41] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:04:51] ACTION: Natural move - To (701, 146)
+[17:04:51] ACTION: Natural move - To (701, 146)
+[17:04:53] ACTION: Ghost keystroke - Pressing ctrl
+[17:04:53] ACTION: Ghost keystroke - Pressing ctrl
+[17:04:59] ACTION: Micro-jiggle - To (663, 124)
+[17:04:59] ACTION: Micro-jiggle - To (663, 124)
+[17:05:05] ACTION: Natural move - To (434, 793)
+[17:05:05] ACTION: Natural move - To (434, 793)
+[17:05:08] ACTION: App switch - Command+Tab
+[17:05:08] ACTION: App switch - Command+Tab
+[17:05:15] ACTION: Ghost keystroke - Pressing ctrl
+[17:05:15] ACTION: Ghost keystroke - Pressing ctrl
+[17:05:15] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:05:15] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:05:24] ACTION: Micro-jiggle - To (393, 834)
+[17:05:24] ACTION: Micro-jiggle - To (393, 834)
+[17:05:34] ACTION: Natural move - To (1766, 975)
+[17:05:34] ACTION: Natural move - To (1766, 975)
+[17:05:36] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:05:36] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:05:44] ACTION: App switch - Command+Tab
+[17:05:44] ACTION: App switch - Command+Tab
+[17:05:51] ACTION: Natural move - To (499, 847)
+[17:05:51] ACTION: Natural move - To (499, 847)
+[17:05:55] ACTION: Ghost keystroke - Pressing alt
+[17:05:55] ACTION: Ghost keystroke - Pressing alt
+[17:05:57] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:05:57] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:06:05] ACTION: Natural move - To (1757, 445)
+[17:06:05] ACTION: Natural move - To (1757, 445)
+[17:06:13] ACTION: Micro-jiggle - To (1755, 431)
+[17:06:13] ACTION: Micro-jiggle - To (1755, 431)
+[17:06:16] ACTION: App switch - Command+Tab
+[17:06:16] ACTION: App switch - Command+Tab
+[17:06:23] ACTION: Micro-jiggle - To (1791, 404)
+[17:06:23] ACTION: Micro-jiggle - To (1791, 404)
+[17:06:24] ACTION: Ghost keystroke - Pressing shift
+[17:06:24] ACTION: Ghost keystroke - Pressing shift
+[17:06:27] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:06:27] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:06:34] ACTION: Micro-jiggle - To (1800, 356)
+[17:06:34] ACTION: Micro-jiggle - To (1800, 356)
+[17:06:42] ACTION: Micro-jiggle - To (1843, 332)
+[17:06:42] ACTION: Micro-jiggle - To (1843, 332)
+[17:06:44] ACTION: App switch - Command+Tab
+[17:06:44] ACTION: App switch - Command+Tab
+[17:06:51] ACTION: Micro-jiggle - To (1887, 435)
+[17:06:51] ACTION: Micro-jiggle - To (1887, 435)
+[17:06:52] ACTION: Ghost keystroke - Pressing shift
+[17:06:52] ACTION: Ghost keystroke - Pressing shift
+[17:06:57] ACTION: Micro-jiggle - To (1920, 401)
+[17:06:57] ACTION: Micro-jiggle - To (1920, 401)
+[17:06:59] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:06:59] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:07:09] ACTION: Micro-jiggle - To (1920, 449)
+[17:07:09] ACTION: Micro-jiggle - To (1920, 449)
+[17:07:11] ACTION: App switch - Command+Tab
+[17:07:11] ACTION: App switch - Command+Tab
+[17:07:18] ACTION: Micro-jiggle - To (1888, 492)
+[17:07:18] ACTION: Micro-jiggle - To (1888, 492)
+[17:07:21] ACTION: Ghost keystroke - Pressing alt
+[17:07:21] ACTION: Ghost keystroke - Pressing alt
+[17:07:26] ACTION: Micro-jiggle - To (1920, 532)
+[17:07:26] ACTION: Micro-jiggle - To (1920, 532)
+[17:07:31] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:07:31] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:07:39] ACTION: Micro-jiggle - To (1920, 540)
+[17:07:39] ACTION: Micro-jiggle - To (1920, 540)
+[17:07:40] ACTION: Ghost keystroke - Pressing shift
+[17:07:40] ACTION: Ghost keystroke - Pressing shift
+[17:07:44] ACTION: App switch - Command+Tab
+[17:07:44] ACTION: App switch - Command+Tab
+[17:07:51] ACTION: Micro-jiggle - To (1886, 538)
+[17:07:51] ACTION: Micro-jiggle - To (1886, 538)
+[17:07:57] ACTION: Micro-jiggle - To (1837, 526)
+[17:07:57] ACTION: Micro-jiggle - To (1837, 526)
+[17:07:58] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:07:58] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:08:07] ACTION: Micro-jiggle - To (1820, 539)
+[17:08:07] ACTION: Micro-jiggle - To (1820, 539)
+[17:08:10] ACTION: Ghost keystroke - Pressing ctrl
+[17:08:10] ACTION: Ghost keystroke - Pressing ctrl
+[17:08:15] ACTION: Micro-jiggle - To (1844, 539)
+[17:08:15] ACTION: Micro-jiggle - To (1844, 539)
+[17:08:19] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:08:19] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:08:26] ACTION: Micro-jiggle - To (1864, 564)
+[17:08:26] ACTION: Micro-jiggle - To (1864, 564)
+[17:08:27] ACTION: App switch - Command+Tab
+[17:08:27] ACTION: App switch - Command+Tab
+[17:08:32] ACTION: Manual interaction detected - Auto-Paused for 60s
+[17:08:32] ACTION: Manual interaction detected - Auto-Paused for 60s
+[17:10:02] Resuming (Idle timeout reached)
+[17:10:02] Resuming (Idle timeout reached)
+[17:10:02] ACTION: App switch - Command+Tab
+[17:10:02] ACTION: App switch - Command+Tab
+[17:10:10] ACTION: Micro-jiggle - To (1120, 486)
+[17:10:10] ACTION: Micro-jiggle - To (1120, 486)
+[17:10:11] ACTION: Ghost keystroke - Pressing shift
+[17:10:11] ACTION: Ghost keystroke - Pressing shift
+[17:10:11] Active App Changed: 'brave browser' - ''
+[17:10:11] Active App Changed: 'brave browser' - ''
+[17:10:11] ACTION: Browser Simulation - Random Scroll + Return to Top + Switch
+[17:10:11] ACTION: Browser Simulation - Random Scroll + Return to Top + Switch
+[17:10:20] ACTION: Micro-jiggle - To (1121, 489)
+[17:10:20] ACTION: Micro-jiggle - To (1121, 489)
+[17:10:25] ACTION: App switch - Command+Tab
+[17:10:25] ACTION: App switch - Command+Tab
+[17:10:34] ACTION: Micro-jiggle - To (1101, 530)
+[17:10:34] ACTION: Micro-jiggle - To (1101, 530)
+[17:10:34] ACTION: Ghost keystroke - Pressing shift
+[17:10:34] ACTION: Ghost keystroke - Pressing shift
+[17:10:41] ACTION: Browser Simulation - Random Scroll + Return to Top + Switch
+[17:10:41] ACTION: Browser Simulation - Random Scroll + Return to Top + Switch
+[17:10:48] ACTION: Micro-jiggle - To (1053, 516)
+[17:10:48] ACTION: Micro-jiggle - To (1053, 516)
+[17:10:55] ACTION: Micro-jiggle - To (1030, 487)
+[17:10:55] ACTION: Micro-jiggle - To (1030, 487)
+[17:11:03] ACTION: Ghost keystroke - Pressing alt
+[17:11:03] ACTION: Ghost keystroke - Pressing alt
+[17:11:04] ACTION: Browser Simulation - Random Scroll + Return to Top + Switch
+[17:11:04] ACTION: Browser Simulation - Random Scroll + Return to Top + Switch
+[17:11:09] ACTION: App switch - Command+Tab
+[17:11:09] ACTION: App switch - Command+Tab
+[17:11:16] ACTION: Micro-jiggle - To (1056, 471)
+[17:11:16] ACTION: Micro-jiggle - To (1056, 471)
+[17:11:25] ACTION: Manual interaction detected - Auto-Paused for 60s
+[17:11:25] ACTION: Manual interaction detected - Auto-Paused for 60s
+[17:12:47] Resuming (Idle timeout reached)
+[17:12:47] Resuming (Idle timeout reached)
+[17:12:47] ACTION: App switch - Command+Tab
+[17:12:47] ACTION: App switch - Command+Tab
+[17:12:55] ACTION: Micro-jiggle - To (1697, 1021)
+[17:12:55] ACTION: Micro-jiggle - To (1697, 1021)
+[17:12:56] ACTION: Ghost keystroke - Pressing alt
+[17:12:56] ACTION: Ghost keystroke - Pressing alt
+[17:12:56] Active App Changed: 'iterm2' - ''
+[17:12:56] Active App Changed: 'iterm2' - ''
+[17:13:06] ACTION: Natural move - To (491, 341)
+[17:13:06] ACTION: Natural move - To (491, 341)
+[17:13:11] ACTION: Manual interaction detected - Auto-Paused for 60s
+[17:13:11] ACTION: Manual interaction detected - Auto-Paused for 60s
+[17:13:15] Resuming Simulation...
+[17:13:15] Resuming Simulation...
+[17:33:47] macOS Screen bounds set: 1920x1080
+[17:33:47] macOS Screen bounds set: 1920x1080
+[17:33:47] Starting Keyboard listener (F9 or Cmd+Alt+P)...
+[17:33:47] Starting Keyboard listener (F9 or Cmd+Alt+P)...
+[17:33:47] ACTION: Manual interaction detected - Auto-Paused for 60s
+[17:33:47] ACTION: Manual interaction detected - Auto-Paused for 60s
+[17:34:55] Resuming (Idle timeout reached)
+[17:34:55] Resuming (Idle timeout reached)
+[17:45:04] macOS Screen bounds set: 1920x1080
+[17:45:04] macOS Screen bounds set: 1920x1080
+[17:45:04] Starting Keyboard listener (F9 or Cmd+Alt+P)...
+[17:45:04] Starting Keyboard listener (F9 or Cmd+Alt+P)...
+[17:45:04] ACTION: Manual interaction detected - Auto-Paused for 60s
+[17:45:04] ACTION: Manual interaction detected - Auto-Paused for 60s
+[17:46:23] macOS Screen bounds set: 1920x1080
+[17:46:23] Starting Keyboard listener (F9 or Cmd+Alt+P)...
+[17:46:28] ACTION: Micro-jiggle - To (1253, 735)
+[17:46:39] ACTION: Micro-jiggle - To (1256, 733)
+[17:46:42] Active App Changed: 'antigravity' - ''
+[17:46:42] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:46:51] ACTION: App switch - Command+Tab
+[17:46:58] ACTION: Natural move - To (1078, 534)
+[17:47:00] ACTION: Ghost keystroke - Pressing alt
+[17:47:04] ACTION: Micro-jiggle - To (1032, 510)
+[17:47:11] ACTION: Micro-jiggle - To (1000, 519)
+[17:47:14] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:47:22] ACTION: Micro-jiggle - To (1037, 548)
+[17:47:23] ACTION: Ghost keystroke - Pressing ctrl
+[17:47:25] ACTION: App switch - Command+Tab
+[17:47:33] ACTION: Natural move - To (873, 861)
+[17:47:36] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:47:45] ACTION: Micro-jiggle - To (846, 812)
+[17:47:51] ACTION: Micro-jiggle - To (810, 780)
+[17:47:53] ACTION: Ghost keystroke - Pressing ctrl
+[17:47:55] ACTION: App switch - Command+Tab
+[17:48:03] ACTION: Micro-jiggle - To (773, 811)
+[17:48:03] ACTION: IDE Simulation - Random Scroll + Return to Top + Switch
+[17:48:11] ACTION: Micro-jiggle - To (1920, 960)
+[17:48:12] ACTION: Ghost keystroke - Pressing alt
+[17:48:14] ACTION: Manual interaction detected - Auto-Paused for 60s
