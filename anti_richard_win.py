@@ -21,6 +21,7 @@ class AntiRichardWin:
         self.icon = None
         self.thread = None
         self.last_logged_title = ""
+        self.last_bot_action_done = time.time()
 
         self.user32 = ctypes.windll.user32
 
@@ -48,16 +49,20 @@ class AntiRichardWin:
         self.mouse_listener.start()
 
     def on_key_press(self, key):
-        if not self.is_bot_moving: self.trigger_auto_pause()
+        if not self.is_bot_moving and (time.time() - self.last_bot_action_done > 1.5):
+            self.trigger_auto_pause()
 
     def on_mouse_move(self, x, y):
-        if not self.is_bot_moving: self.trigger_auto_pause()
+        if not self.is_bot_moving and (time.time() - self.last_bot_action_done > 1.5):
+            self.trigger_auto_pause()
 
     def on_mouse_click(self, x, y, button, pressed):
-        if not self.is_bot_moving: self.trigger_auto_pause()
+        if not self.is_bot_moving and (time.time() - self.last_bot_action_done > 1.5):
+            self.trigger_auto_pause()
 
     def on_mouse_scroll(self, x, y, dx, dy):
-        if not self.is_bot_moving: self.trigger_auto_pause()
+        if not self.is_bot_moving and (time.time() - self.last_bot_action_done > 1.5):
+            self.trigger_auto_pause()
 
     def trigger_auto_pause(self):
         if not self.is_paused_by_auto:
@@ -158,14 +163,18 @@ class AntiRichardWin:
         try:
             pyautogui.moveTo(tx, ty, duration=dur, tween=pyautogui.easeInOutQuad)
             self.last_user_pos = pyautogui.position()
-        finally: self.is_bot_moving = False
+        finally:
+            self.is_bot_moving = False
+            self.last_bot_action_done = time.time()
 
     def do_keypress(self):
         key = random.choice(['shift', 'ctrl', 'alt'])
         self.log(f"Pressing {key}", "Ghost keystroke")
         self.is_bot_moving = True
         try: pyautogui.press(key)
-        finally: self.is_bot_moving = False
+        finally:
+            self.is_bot_moving = False
+            self.last_bot_action_done = time.time()
 
     def do_app_switch(self):
         self.log("Alt+Tab", "App switch")
@@ -178,7 +187,9 @@ class AntiRichardWin:
                 time.sleep(random.uniform(0.2, 0.4))
             time.sleep(0.5)
             pyautogui.keyUp('alt')
-        finally: self.is_bot_moving = False
+        finally:
+            self.is_bot_moving = False
+            self.last_bot_action_done = time.time()
 
     def do_ide_switch(self):
         self.log("Random Scroll + Return to Top + Switch", "IDE Simulation")
@@ -209,7 +220,9 @@ class AntiRichardWin:
             for _ in range(random.randint(3, 6)):
                 pyautogui.scroll(random.randint(300, 600))
                 time.sleep(random.uniform(0.2, 0.5))
-        finally: self.is_bot_moving = False
+        finally:
+            self.is_bot_moving = False
+            self.last_bot_action_done = time.time()
 
     def do_browser_switch(self):
         self.log("Random Scroll + Return to Top + Switch", "Browser Simulation")
@@ -232,7 +245,9 @@ class AntiRichardWin:
                 time.sleep(random.uniform(0.1, 0.3))
             pyautogui.keyUp('ctrl')
             time.sleep(0.5)
-        finally: self.is_bot_moving = False
+        finally:
+            self.is_bot_moving = False
+            self.last_bot_action_done = time.time()
 
     def simulation_loop(self):
         # Initialize next run times

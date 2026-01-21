@@ -8,9 +8,9 @@ A human-like activity simulator designed to prevent computer systems from enteri
 ## Key Features
 
 - **OS-Specific Precision**: Two distinct versions (`_mac.py` and `_win.py`) use native APIs (Quartz on Mac, Win32 on Windows) for exact window and screen detection.
-- **Smart Auto-Pause**: Instantly detects your manual mouse movements or typing and pauses for 60 seconds (configurable) to prevent conflicts.
+- **Smart Auto-Pause**: Instantly detects manual mouse movements or typing and pauses for 60 seconds (configurable). Includes a **1.5s Grace Period** after bot actions to prevent false triggers.
 - **Realistic "Reading" Simulation**:
-    - **IDE (VS Code, Cursor, etc.)**: Switches tabs, jumps to the bottom, and then performs multiple upward scrolls to simulate reading/reviewing code.
+    - **IDE (VS Code, Cursor, etc.)**: Switches tabs, jumps to the bottom, and performs multiple upward scrolls to simulate reading/reviewing code. (Supports `antigravity` as an IDE).
     - **Browsers**: Performs random scrolling and returns to the top before switching tabs.
 - **Advanced Navigation**: Randomly switches through 1–4 tabs or recent applications using `Command+Tab` (Mac) or `Alt+Tab` (Win).
 - **Daily Log Rotation**: Automatically clears and restarts the `anti_richard.log` file at the start of each new day.
@@ -63,6 +63,7 @@ Open **[anti_richard_config.py](anti_richard_config.py)** to customize:
 - **Logs**: View activity in real-time with `tail -f anti_richard.log`.
 
 ## Safety & Failsafes
+- **Grace Period**: Logic prevents the script from pausing itself immediately after performing an automated action.
 - **Auto-Pause**: The script yields control immediately if it detects user activity.
 - **Manual Toggle**: Use **F9** or the Tray menu for instant stops.
 - **Background Execution**: Launchers are designed to keep your terminal clean while providing easy PID management for manual stops.
