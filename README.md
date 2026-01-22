@@ -1,4 +1,4 @@
-# Anti-Richard Simulation Script
+# Runtime Static Simulation Script
 
 A human-like activity simulator designed to prevent computer systems from entering an "idle" state. It mimics real work behavior through randomized mouse movements, keystrokes, and intelligent application interactions tailored for macOS and Windows.
 
@@ -13,8 +13,8 @@ A human-like activity simulator designed to prevent computer systems from enteri
     - **IDE (VS Code, Cursor, etc.)**: Switches tabs, jumps to the bottom, and performs multiple upward scrolls to simulate reading/reviewing code. (Supports `antigravity` as an IDE).
     - **Browsers**: Performs random scrolling and returns to the top before switching tabs.
 - **Advanced Navigation**: Randomly switches through 1–4 tabs or recent applications using `Command+Tab` (Mac) or `Alt+Tab` (Win).
-- **Daily Log Rotation**: Automatically clears and restarts the `anti_richard.log` file at the start of each new day.
-- **Centralized Config**: Manage all timings, app lists, and feature toggles in one shared `anti_richard_config.py` file.
+- **Daily Log Rotation**: Automatically clears and restarts the `runtime.log` file at the start of each new day.
+- **Centralized Config**: Manage all timings, app lists, and feature toggles in one shared `runtime_static_config.py` file.
 
 ## Prerequisites
 
@@ -48,11 +48,11 @@ pip install -r requirements.txt
 ## Usage
 
 ### 🚀 Easy Launch
-- **macOS:** Run `./run_anti_richard.sh`. It runs in the background and logs to `anti_richard.log`.
-- **Windows:** Double-click `run_anti_richard.bat`.
+- **macOS:** Run `./run_runtime_static.sh`. It runs in the background and logs to `runtime.log`.
+- **Windows:** Double-click `run_runtime_static.bat`.
 
 ### ⚙️ Configuration
-Open **[anti_richard_config.py](anti_richard_config.py)** to customize:
+Open **[runtime_static_config.py](runtime_static_config.py)** to customize:
 - **Intervals**: How often to move the mouse, type, or switch apps.
 - **App Lists**: Which apps should be treated as IDEs (includes `antigravity`) or Browsers.
 - **Feature Toggles**: Enable/disable specific behaviors like mouse movement or app switching.
@@ -60,7 +60,7 @@ Open **[anti_richard_config.py](anti_richard_config.py)** to customize:
 ### 🎮 Controls
 - **F9 Hotkey**: Global toggle to Pause/Resume simulation.
 - **Tray Icon**: 🟢 Green (Active), 🟠 Orange (Auto-Paused), 🟡 Gold (Manual Pause).
-- **Logs**: View activity in real-time with `tail -f anti_richard.log`.
+- **Logs**: View activity in real-time with `tail -f runtime.log`.
 
 ## Safety & Failsafes
 - **Grace Period**: Logic prevents the script from pausing itself immediately after performing an automated action.
