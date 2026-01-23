@@ -49,6 +49,13 @@ class RuntimeStaticWin:
         self.mouse_listener.start()
 
     def on_key_press(self, key):
+        # Ignore F9 key to prevent conflict with manual toggle
+        try:
+            if hasattr(key, 'vk') and key.vk == 120:  # F9 virtual key code is 120
+                return
+        except AttributeError:
+            pass
+        
         if not self.is_bot_moving and (time.time() - self.last_bot_action_done > 1.5):
             self.trigger_auto_pause()
 
